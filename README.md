@@ -48,6 +48,7 @@ compares paying standard rates, keeping the pass and using the pass in
 only the periods where it saves money. The last figure assumes you can
 switch at no cost with perfect foresight. Test fictional data freely.
 Use with your own data costs **3,800 sats or 0.00125 ETH** once per household.
+[Scan a payment request](#licence-payment-requests).
 All browser calculations and CSV exports are free.
 
 1. Make a working copy. Clear the four sample stops in `Stops!A7:E10`.
@@ -56,6 +57,38 @@ All browser calculations and CSV exports are free.
    for each stop. The CSV starts with period 1.
 3. Enter all 12 membership fees in `Review!B7:B18`, including the fees for
    quiet periods. The summary flags incomplete rows and invalid charges.
+
+## Licence payment requests
+
+The calculator, CSV export and fictional workbook trials are free. Only pay once per household when using the workbook with real data.
+
+Choose **one** network. Compare the recipient, network and amount in your
+wallet with the [v1 workbook terms](https://github.com/sabre-coder/ev-pass-check/blob/v1.0.0/WORKBOOK.md). Stop if anything differs.
+Cover network fees separately. Payments are irreversible. Keep your
+confirmed transaction ID private as proof of payment.
+
+<details>
+<summary>Bitcoin mainnet · 3,800 sats (0.00003800 BTC)</summary>
+
+![Bitcoin payment for the household workbook](payment/bitcoin.png)
+
+`bc1qgrl4xqvdu03hwacv02jtky4cp6yls0fq05mywx`
+
+[On-chain Bitcoin request](https://bips.dev/321/). No Lightning invoice.
+
+</details>
+
+<details>
+<summary>Ethereum mainnet · 0.00125 native ETH</summary>
+
+![Ethereum payment for the household workbook](payment/ethereum.png)
+
+`0xb67072a78A7a59B9cD2d50605595d1Da4332b65F`
+
+[Native transfer request](https://eips.ethereum.org/EIPS/eip-681). Chain 1.
+The amount is 1,250,000,000,000,000 wei. No token approval is needed.
+
+</details>
 
 ## Assumptions
 
