@@ -37,6 +37,11 @@ before applying the minimum to a positive energy and connection subtotal.
 Idle fees and parking are added afterwards. Confirm the rules at your site.
 For flat membership pricing over several trips, use the main calculator.
 
+[Kerbside Month](KERBSIDE.md) shares the allowance across up to 62 visits
+in a month. [Preview a four-visit example](kerbside-month.png). The same
+household licence covers this spreadsheet and the 12-period workbook below.
+You can try fictional data in either for free.
+
 ## A busy month and a quiet month
 
 Enter **cents** per kWh for energy rates, **dollars** for fees and the energy
@@ -87,7 +92,7 @@ All browser calculations and CSV exports are free.
 
 ## Licence payment requests
 
-The calculator, CSV export and fictional workbook trials are free. Only pay once per household when using the workbook with real data.
+The calculator, CSV export and fictional workbook trials are free. One household payment covers real data in both 1.0 workbooks.
 
 Choose **one** network. Compare the recipient, network and amount in your
 wallet with the [v1 workbook terms](https://github.com/sabre-coder/ev-pass-check/blob/v1.0.0/WORKBOOK.md). Stop if anything differs.
@@ -155,6 +160,7 @@ console.log(r.saving); // 662 cents
 console.log(asCSV(example.fee, example.stops));
 ```
 
-Run `node --test test/price.test.mjs` on Node.js 22. Tests include rounding,
+Run `node --test test/*.test.mjs` on Node.js 22. Tests include rounding,
 the $12 example, ties, quiet periods, fractional rates, invalid inputs and
-5,000 comparisons with an independent integer calculation.
+5,000 membership comparisons and 10,000 kerbside cost checks against
+independent integer calculations.

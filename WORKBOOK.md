@@ -4,6 +4,10 @@ The [free calculator source](docs/) and its tests use the [MIT licence](LICENSE)
 The separately distributed Charge-Pass.xlsx file and its layout are covered by
 the terms below. Copyright 2026 sabre-coder.
 
+**One household licence covers both files.** The [Kerbside Month addendum](KERBSIDE.md#household-terms)
+extends the same terms to the separate 31-day workbook. Existing 1.0
+household licence holders can use it without a second payment.
+
 ## Try the included trip
 
 Download [Charge-Pass.xlsx](https://github.com/sabre-coder/ev-pass-check/releases/download/v1.0.0/Charge-Pass.xlsx),
