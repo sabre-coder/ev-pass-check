@@ -1,0 +1,7 @@
+billing_period,kWh,standard_cents_per_kWh,member_cents_per_kWh,other_fees,standard_total,member_energy_and_extras,rate_savings
+1,40,78,60,0.00,31.20,24.00,7.20
+1,35,72,62,2.10,27.30,23.80,3.50
+1,44,82,64,0.90,36.98,29.06,7.92
+
+period_kWh,standard_total,member_energy_and_extras,membership_fee,member_total,net_saving
+119,95.48,76.86,12.00,88.86,6.62

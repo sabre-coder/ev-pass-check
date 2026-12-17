@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102e46">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; form-action 'none'; base-uri 'none'; connect-src 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>EV charging membership calculator · Compare a pass with pay as you go</title>
+  <meta name="description" content="Will an EV charging pass save money on your road trip? Enter the billed kWh, standard and member prices at each stop, and one monthly fee. See the difference and save a CSV.">
+  <meta property="og:title" content="Would an EV charging pass pay off on your next trip?">
+  <meta property="og:description" content="Compare member prices with standard prices for the same stops. No account, location or charger connection needed.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sabre-coder.github.io/ev-pass-check/">
+  <link rel="canonical" href="https://sabre-coder.github.io/ev-pass-check/">
+  <link rel="stylesheet" href="pass.css">
+  <link rel="license" href="LICENSE.txt">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' rx='9' fill='%23112e45'/%3E%3Cpath fill='%23aff49c' d='M18 3 6 19h9l-1 10 12-17h-9Z'/%3E%3C/svg%3E">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="bolt" viewBox="0 0 32 32"><path fill="currentColor" d="M18 3 6 19h9l-1 10 12-17h-9Z"/></symbol>
+    <symbol id="save" viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="plus" viewBox="0 0 20 20"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 3v14M3 10h14"/></symbol>
+    <symbol id="remove" viewBox="0 0 20 20"><path d="m5 5 10 10M5 15 15 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap">
+      <div class="brand"><svg width="32" height="32" aria-hidden="true"><use href="#bolt"/></svg>Charge Pass</div>
+      <nav aria-label="Guide"><a href="#rules">How it works</a><a href="https://github.com/sabre-coder/ev-pass-check">GitHub <span aria-hidden="true">↗</span></a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="mast">
+      <div>
+        <p class="eyebrow">EV charging membership calculator</p>
+        <h1>Is the pass worth it?</h1>
+        <p class="lead">Compare the same charging stops with and without membership. Use one network and one billing period.</p>
+      </div>
+      <svg class="route" viewBox="0 0 322 134" aria-hidden="true" fill="none">
+        <path d="M0 108h65c35 0 28-65 62-65s30 48 67 48h29c39 0 38-68 72-68h27" stroke="#d3e0ee" stroke-width="22"/>
+        <path d="M0 108h65c35 0 28-65 62-65s30 48 67 48h29c39 0 38-68 72-68h27" stroke="#fbfcff" stroke-width="2" stroke-dasharray="9 7"/>
+        <g fill="#f8fafc" stroke="#1955ac" stroke-width="4"><circle cx="31" cy="108" r="8"/><circle cx="294" cy="23" r="8"/></g>
+        <g transform="translate(105,0)"><path fill="#1955ac" d="M22 52C6 38 0 30 0 22a22 22 0 1 1 44 0c0 9-7 17-22 30"/><use href="#bolt" width="30" height="30" x="7" y="5" color="white"/></g>
+        <g transform="translate(181,58)"><rect width="46" height="40" rx="10" fill="#0e3c49"/><path d="M30 25h-2v-4c0-3.4-1-4.5-4-4.5h-2M10 30V14q0-3 3-3h8q3 0 3 3v16H10Zm1-10h12m5 4v2.5c0 4 7 4 7 0V16m-3-2v4h6v-4m-5 0v-3m4 3v-3" stroke="#b4f09d" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/></g>
+      </svg>
+    </div>
+    <noscript><p>This calculator uses JavaScript. The worked example and instructions below are available without it.</p></noscript>
+    <div id="tool" hidden>
+      <section class="inputs" aria-labelledby="trip">
+        <div class="head"><h2 id="trip" tabindex="-1">Charging stops</h2><button id="clear">Start fresh</button></div>
+        <div class="mobile"><a id="jump" href="#verdict">View result ↓</a></div>
+        <p id="sample-note">Three fictional stops are loaded. Choose <strong>Start fresh</strong> for an empty trip.</p>
+        <div class="fee">
+          <label for="fee">Pass fee <small>Per billing period</small></label>
+          <div><span aria-hidden="true">$</span><input inputmode="decimal" id="fee" maxlength="10" aria-label="Pass fee in dollars" autocomplete="off" spellcheck="false"></div>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span>Stop</span><span>Energy<small>kWh</small></span><span>Standard<small>¢/kWh</small></span><span>Member<small>¢/kWh</small></span><span>Other fees<small>dollars</small></span><span></span>
+        </div>
+        <ol id="stops" aria-label="Eligible stops"></ol>
+        <p id="error" role="alert" hidden></p>
+        <div class="actions">
+          <button id="add"><svg aria-hidden="true"><use href="#plus"/></svg>Add stop</button>
+          <button id="reset">Load example</button>
+          <button id="undo" hidden>Undo</button>
+        </div>
+        <p id="explain">Use the prices shown in the network’s app for each stop. Enter unavoidable fees that are the same in both cases, or leave them at zero.</p>
+      </section>
+      <aside class="bill" aria-labelledby="verdict">
+        <p class="eyebrow" id="period">This billing period</p>
+        <div role="status" aria-live="polite" aria-atomic="true">
+          <h2 id="verdict" tabindex="-1">Enter your rates</h2>
+          <p id="difference"></p>
+        </div>
+        <div id="breakdown">
+          <div class="barline"><span>Pay as you go</span><strong id="standard"></strong></div>
+          <div class="track"><div id="regular-bar"></div></div>
+          <div class="barline"><span>With the pass</span><strong id="pass"></strong></div>
+          <div class="track second"><div id="rate-bar"></div><div id="fee-bar"></div></div>
+          <p class="key"><span>Charging &amp; other fees</span><span>Pass fee</span></p>
+          <dl>
+            <div><dt id="kwh-name">Billed energy</dt><dd id="kwh"></dd></div>
+            <div><dt>Saving before pass fee</dt><dd id="gross"></dd></div>
+            <div><dt>Pass fee</dt><dd id="cost"></dd></div>
+          </dl>
+          <p id="reason"></p>
+        </div>
+        <button id="csv"><svg aria-hidden="true"><use href="#save"/></svg>Save comparison CSV</button>
+        <p class="private">Calculations stay in this tab. No location or account required.</p>
+        <a class="mobile" href="#trip">Edit stops ↑</a>
+      </aside>
+    </div>
+    <div class="guide" id="rules">
+      <section>
+        <h2>How to compare a pass</h2>
+        <p>Use a single currency. Enter the membership fee in dollars and both energy rates in <strong>cents per kWh</strong>. For example, $0.78 per kWh becomes 78. Include tax in all prices.</p>
+        <p>Compare prices at the same site and time. <a href="https://www.tesla.com/en_au/support/charging/supercharging-other-evs">Tesla Australia</a>, for example, describes site-specific rates. Use current quotes from the operator. All example prices here are fictional.</p>
+        <p>If the discount is a constant 15 cents per kWh, a $12 pass breaks even at 80 kWh before rounding. At different rates, add the saving for each stop, then subtract the fee once.</p>
+      </section>
+      <section>
+        <h2>What happens in a quiet month?</h2>
+        <p>The example trip uses 119 kWh. Pay as you go costs $95.48. Member charging costs $76.86 including common fees, or $88.86 with the $12 pass. That saves $6.62.</p>
+        <p>Next month, one 12.5 kWh stop with an 8 cent discount saves only $1 before the fee. Paying another $12 leaves you $11 behind for that period. Check renewal dates before comparing consecutive trips.</p>
+        <p>The <a href="https://github.com/sabre-coder/ev-pass-check#reuse-the-results">project documentation</a> explains the CSV columns and how to compare several billing periods.</p>
+      </section>
+    </div>
+    <details>
+      <summary>What the calculator includes and leaves out</summary>
+      <p>Each stop uses billed energy times its rate, rounded half up to the nearest cent for each option. Add any common session fee. A zero-stop period still incurs the pass fee. Use up to 180 eligible stops. Each must have 0.001 to 2,000 kWh and rates from 0 to 1,000 cents per kWh, with up to three decimals. Fees range from $0 to $1,000 with up to two decimals.</p>
+      <p>Use this for flat membership fees with per-kWh prices. Exclude home charging and ineligible sites. The calculator leaves out time costs, detours, differing parking charges, bundled energy and tiered or voucher deals such as <a href="https://support.goevie.com.au/hc/en-us/articles/15400289577231-Evie-Mates">threshold-based rewards</a>. Operator rounding can differ.</p>
+    </details>
+  </main>
+  <footer class="wrap"><span>Independent open-source tool · Built with AI assistance</span><a href="LICENSE.txt">MIT licence</a></footer>
+  <template id="stop">
+    <li>
+      <span class="number" aria-hidden="true"></span>
+      <label><span>Energy · kWh</span><input data-key="kWh" inputmode="decimal" maxlength="10" autocomplete="off" spellcheck="false"></label>
+      <label><span>Standard · ¢/kWh</span><input data-key="standard" inputmode="decimal" maxlength="10" autocomplete="off" spellcheck="false"></label>
+      <label><span>Member · ¢/kWh</span><input data-key="member" inputmode="decimal" maxlength="10" autocomplete="off" spellcheck="false"></label>
+      <label><span>Other fees · $</span><input data-key="extras" inputmode="decimal" maxlength="10" autocomplete="off" spellcheck="false"></label>
+      <button class="remove"><svg aria-hidden="true"><use href="#remove"/></svg></button>
+    </li>
+  </template>
+</body>
+</html>

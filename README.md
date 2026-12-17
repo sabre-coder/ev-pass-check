@@ -1,0 +1,99 @@
+# Charge Pass · EV charging membership calculator
+
+Would you save money by buying a charging pass for a road trip? Compare
+the prices at each stop, include the membership fee once and export your
+working to CSV. All calculations run locally in the browser. No account,
+location data or charger connection required.
+
+[Calculation code](docs/price.mjs) · [Example CSV](example.csv) · [Worked example](#a-busy-month-and-a-quiet-month)
+
+![Fictional three-stop comparison with charging costs, pass fee and a six dollar and sixty-two cent saving](preview.png)
+
+## A busy month and a quiet month
+
+Enter **cents** per kWh for energy rates, **dollars** for fees and the energy
+the operator bills. Use the same site and time for both prices. This example
+uses fictional tax-inclusive figures and a $12 monthly pass.
+
+| Stop | kWh | Standard ¢ | Member ¢ | Common fees | Standard | Member before pass fee |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 40 | 78 | 60 | $0.00 | $31.20 | $24.00 |
+| 2 | 35 | 72 | 62 | $2.10 | $27.30 | $23.80 |
+| 3 | 44 | 82 | 64 | $0.90 | $36.98 | $29.06 |
+| Total | 119 | | | $3.00 | $95.48 | $76.86 |
+
+The member rate saves $18.62 before the fee. After paying $12 the saving is
+**$6.62**. If the next period has just one 12.5 kWh session at an 8 cent
+discount, the saving on electricity is $1. A second $12 fee puts that period
+$11 behind, wiping out the benefit of the trip. A period without stops can
+still cost the full membership fee.
+
+## Reuse the results
+
+The free CSV has one row per stop followed by a blank line, a summary header
+and the period totals. The first five columns are the period number, kWh,
+standard and member rates in cents per kWh, and common fees in dollars.
+To compare several periods in your own spreadsheet, sum the last column
+of the stop rows by billing period, then deduct each membership fee once.
+Keep the summary separate so you avoid adding the same stop twice.
+
+### Optional 12-period workbook
+
+[Preview the sheet](workbook-preview.png) · [Download the example workbook](https://github.com/sabre-coder/ev-pass-check/releases/tag/v1.0.0)
+· [Household terms](WORKBOOK.md)
+
+The separate XLSX workbook covers 180 stops and 12 billing periods. It
+compares paying standard rates, keeping the pass and using the pass in
+only the periods where it saves money. The last figure assumes you can
+switch at no cost with perfect foresight. Test fictional data freely.
+Use with your own data costs **3,800 sats or 0.00125 ETH** once per household.
+All browser calculations and CSV exports are free.
+
+1. Make a working copy. Clear the four sample stops in `Stops!A7:E10`.
+2. Paste the first five columns of just the CSV stop rows as values into
+   the blue cells. Set the first column to the correct billing period
+   for each stop. The CSV starts with period 1.
+3. Enter all 12 membership fees in `Review!B7:B18`, including the fees for
+   quiet periods. The summary flags incomplete rows and invalid charges.
+
+## Assumptions
+
+- Use one network and currency per comparison. Match eligible stops
+  with the provider’s actual billing dates. Member prices can differ
+  across stops. [Tesla Australia](https://www.tesla.com/en_au/support/charging/supercharging-other-evs)
+  describes site-specific pricing. Check the provider’s own app for quotes.
+- Each individual energy charge rounds to the nearest cent, half up.
+  The model then adds common fees and applies the subscription fee once
+  per billing period. Operator rounding may differ.
+- Use only flat fees with per-kWh prices. Leave out vouchers, included
+  energy, minimum spends, detours, differing parking fees and conditional
+  offers. [Evie Mates](https://support.goevie.com.au/hc/en-us/articles/15400289577231-Evie-Mates),
+  for instance, depends on earlier charging in the period.
+- All examples are fictional. This independent tool has no operator
+  affiliation and was built with AI assistance. Check the prices you enter
+  and your actual contract terms before making a decision.
+
+## Developers
+
+Run the free MIT calculator with Python 3 on loopback. Visit
+`http://127.0.0.1:8090/` and keep the page open while entering your stops.
+Reloading starts over. Export your results first.
+
+```sh
+python3 -m http.server --bind 127.0.0.1 --directory docs 8090
+```
+
+The pure calculation module requires no dependencies. It accepts decimal
+strings for inputs. It returns prices and totals in integer cents, energy
+in thousandths of a kWh, and row rates in thousandths of a cent per kWh.
+
+```js
+import {compare, example, asCSV} from './docs/price.mjs';
+const r = compare(example.fee, example.stops);
+console.log(r.saving); // 662 cents
+console.log(asCSV(example.fee, example.stops));
+```
+
+Run `node --test test/price.test.mjs` on Node.js 22. Tests include rounding,
+the $12 example, ties, quiet periods, fractional rates, invalid inputs and
+5,000 comparisons with an independent integer calculation.
