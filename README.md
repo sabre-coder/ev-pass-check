@@ -10,6 +10,33 @@ location data or charger connection required.
 
 ![Fictional three-stop comparison with charging costs, pass fee and a six dollar and sixty-two cent saving](preview.png)
 
+## Kerbside charging
+
+[Compare one visit with a daily free allowance](https://sabre-coder.github.io/ev-pass-check/kerbside/).
+Enter the energy left in your allowance, a connection fee, minimum charge,
+parking and other costs. It compares the same kWh at a second, flat-rate stop.
+
+In the fictional 14 kWh example, 7 kWh are free. At 58¢ per remaining kWh
+plus a $1.20 session fee, street charging costs $5.26 before parking. The
+alternative costs $7.56. Street parking up to $2.30 keeps the first stop at
+or below that price. Pay $3 for parking and the other stop saves $0.70.
+
+- Leave the parking amount out of the other-fees field on the street side.
+  For the alternative, include every extra cost in its single fees input.
+- For a second visit on the same day, subtract the first visit's free energy
+  from the remaining allowance. Use the current quote and time restrictions.
+- Save a CSV for a full calculation. A blank parking break-even means the
+  street visit already costs more with free parking. The difference is the
+  saving at the street site, negative when the alternative costs less.
+- Copy a link to share a comparison manually. Only the nine validated amounts
+  go in the fragment after the hash sign. It can appear in browser history.
+  The page stores no locations, accounts or session records.
+
+The [fee model](docs/kerbside/fee.mjs) rounds energy to the nearest cent
+before applying the minimum to a positive energy and connection subtotal.
+Idle fees and parking are added afterwards. Confirm the rules at your site.
+For flat membership pricing over several trips, use the main calculator.
+
 ## A busy month and a quiet month
 
 Enter **cents** per kWh for energy rates, **dollars** for fees and the energy

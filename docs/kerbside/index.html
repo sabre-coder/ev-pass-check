@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102e46">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; form-action 'none'; base-uri 'none'; connect-src 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Kerbside EV charging calculator · Do free kWh beat parking fees?</title>
+  <meta name="description" content="Compare two EV chargers for the same kWh. Include a free daily allowance, session minimum, connection fee, parking and idle costs. See the parking price where they tie.">
+  <meta property="og:title" content="Is free EV charging still cheaper after parking?">
+  <meta property="og:description" content="Compare the same amount of energy at two stops. Check the price of parking that cancels out the saving.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sabre-coder.github.io/ev-pass-check/kerbside/">
+  <link rel="canonical" href="https://sabre-coder.github.io/ev-pass-check/kerbside/">
+  <link rel="stylesheet" href="../pass.css">
+  <link rel="stylesheet" href="kerbside.css">
+  <link rel="license" href="../LICENSE.txt">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' rx='9' fill='%23112e45'/%3E%3Cpath fill='%23aff49c' d='M18 3 6 19h9l-1 10 12-17h-9Z'/%3E%3C/svg%3E">
+  <script type="module" src="calculator.mjs"></script>
+</head>
+<body>
+  <a class="jump" href="#visit">Skip to comparison</a>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M18 3 6 19h9l-1 10 12-17h-9Z"/></svg>
+        Charge Pass
+      </div>
+      <nav aria-label="Tools"><a href="#how">How it works</a><a href="../">Pass calculator</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="mast">
+      <div>
+        <p class="eyebrow">Public charging · Australia</p>
+        <h1>Free kWh, paid parking</h1>
+        <p class="lead">Compare the same top-up at two EV chargers. See how much you can pay for parking before the other stop costs less.</p>
+      </div>
+      <svg class="route" viewBox="0 0 342 150" fill="none" aria-hidden="true">
+        <g stroke-linejoin="round" stroke-linecap="round">
+          <path d="M15 110V83h29V48h45V21h31v17h19v72h22V70h28v37h16V51h47v44h28V73h42v40" fill="#e0ebf6"/>
+          <g stroke="#c0d4e9" stroke-width="4">
+            <path d="M58 60h6m10 0h3M58 70h6m10 0h3M103 34h4M103 45h4m10 0h6M218 63h8m8 0h5M218 74h8m8 0h5"/>
+          </g>
+          <path fill="#98d4ad" d="M12 111Q0 96 23 92q4-14 17-6 12-13 21 0 15-7 18 13 10 1 12 12z"/>
+          <path fill="#9cdeb3" d="M252 110q-9-13 5-18 8-20 26-8 13-5 20 8 21-8 22 18z"/>
+          <path fill="#dce8ef" d="M1 116h338v19H1z"/>
+          <g stroke="#12334d" stroke-width="2.8">
+            <path d="M4 112h333"/>
+            <path fill="#fff" d="M107 90c10-3 14-18 26-22q18-4 41 0c10 3 18 13 25 20l25 6q9 2 9 11v12H91l-2-14q-1-7 5-10z"/>
+            <path fill="#b3dfef" d="m117 89 15-16h18v16zm40-16h17l18 16h-35z"/>
+            <path fill="#3173da" d="M91 103h142v15H91z"/>
+            <circle fill="#19384e" cx="117" cy="117" r="14"/>
+            <circle fill="white" cx="117" cy="117" r="7"/>
+            <circle fill="#19384e" cx="204" cy="117" r="14"/>
+            <circle fill="white" cx="204" cy="117" r="7"/>
+            <path d="M151 92v21m7-17h7m57 3h8"/>
+            <path fill="#fff" d="M48 38h22v73H48z"/>
+            <path d="M54 111V20h10v91" fill="#f9fffd"/>
+            <rect x="43" y="36" width="32" height="49" rx="6" fill="#aff49c"/>
+            <path d="M58 85v10c0 15 21 15 21 0V84c0-10 18-8 18 1v10"/>
+            <path d="M280 112V36" stroke-width="5"/>
+            <rect x="264" y="23" width="32" height="38" rx="5" fill="#2861bd"/>
+            <path d="M276 51V32h6c10 0 9 12 0 12h-6" stroke="#fff" stroke-width="3.8"/>
+          </g>
+          <path fill="#112d45" d="M62 44 49 63h9l-2 13 13-20h-9z"/>
+          <path stroke="#88abc9" stroke-width="2" d="M6 135h329m-264 9h41m39 0h41m41 0h41"/>
+        </g>
+      </svg>
+    </div>
+    <noscript><p>This tool needs JavaScript. See the worked example below.</p></noscript>
+    <div id="tool">
+      <a class="quick" href="#result"><span id="short">Check the inputs</span><span>Details ↓</span></a>
+      <section class="inputs" id="visit" aria-labelledby="input-title">
+        <div class="head">
+          <h2 id="input-title">One visit</h2>
+          <div class="controls"><button id="blank">Start blank</button><button id="clear">Example</button></div>
+        </div>
+        <p id="sample-note">Fictional example. Replace every price with the amount shown for your stop.</p>
+        <div class="grid two">
+          <label><span>Top-up size</span><span class="amount"><input id="energy" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="10" class="measured" aria-label="Top-up size in kilowatt hours" aria-describedby="energy-help energy-err"><b aria-hidden="true">kWh</b></span><small id="energy-help">Same billed energy at either stop.</small><small class="field-error" id="energy-err"></small></label>
+          <label><span>Free energy left</span><span class="amount"><input id="free" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="10" class="measured" aria-label="Free energy left in kilowatt hours" aria-describedby="free-help free-err"><b aria-hidden="true">kWh</b></span><small id="free-help">What you can still use here today.</small><small class="field-error" id="free-err"></small></label>
+        </div>
+        <fieldset>
+          <legend>Street charger</legend>
+          <div class="grid three">
+            <label><span>Energy rate</span><span class="amount"><input id="rate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="10" class="measured" aria-label="Energy rate in cents per kilowatt hour" aria-describedby="rate-help rate-err"><b aria-hidden="true">¢/kWh</b></span><small id="rate-help">After the free allowance.</small><small class="field-error" id="rate-err"></small></label>
+            <label><span>Session fee</span><span class="amount"><b aria-hidden="true">$</b><input id="connection" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="10" class="cash" aria-label="Session fee in dollars" aria-describedby="connection-help connection-err"></span><small id="connection-help">Once per connection.</small><small class="field-error" id="connection-err"></small></label>
+            <label><span>Paid minimum</span><span class="amount"><b aria-hidden="true">$</b><input id="minimum" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="10" class="cash" aria-label="Paid minimum in dollars" aria-describedby="minimum-help minimum-err"></span><small id="minimum-help">Floor for a paid session.</small><small class="field-error" id="minimum-err"></small></label>
+            <label><span>Parking</span><span class="amount"><b aria-hidden="true">$</b><input id="parking" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="10" class="cash" aria-label="Parking in dollars" aria-describedby="parking-help parking-err"></span><small id="parking-help">Total for this visit.</small><small class="field-error" id="parking-err"></small></label>
+            <label><span>Idle or other</span><span class="amount"><b aria-hidden="true">$</b><input id="idle" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="10" class="cash" aria-label="Idle or other in dollars" aria-describedby="idle-help idle-err"></span><small id="idle-help">All other charges.</small><small class="field-error" id="idle-err"></small></label>
+            <div class="spent"><span>Paid energy</span><strong id="paid">—</strong><small id="left">Check both kWh inputs.</small></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Other charger</legend>
+          <div class="grid two">
+            <label><span>Energy rate</span><span class="amount"><input id="otherRate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="10" class="measured" aria-label="Energy rate in cents per kilowatt hour" aria-describedby="otherRate-help otherRate-err"><b aria-hidden="true">¢/kWh</b></span><small id="otherRate-help">Flat rate on the entire top-up.</small><small class="field-error" id="otherRate-err"></small></label>
+            <label><span>All other fees</span><span class="amount"><b aria-hidden="true">$</b><input id="otherFees" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="10" class="cash" aria-label="All other fees in dollars" aria-describedby="otherFees-help otherFees-err"></span><small id="otherFees-help">Include parking and session fees.</small><small class="field-error" id="otherFees-err"></small></label>
+          </div>
+        </fieldset>
+        <p id="error" role="alert"></p>
+        <p id="explain">Use prices including tax. Enter zero for any fee that doesn’t apply. <a href="#how">See the assumptions</a>.</p>
+        <a class="mobile" href="#result">See comparison ↓</a>
+      </section>
+
+      <section id="result" class="bill" aria-labelledby="headline">
+        <p class="eyebrow">Visit comparison · AUD</p>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="headline">Check the inputs</h2>
+          <p id="difference">—</p>
+        </div>
+        <div class="barline"><span>Street charger</span><strong id="street-total">—</strong></div>
+        <div class="track" aria-hidden="true"><div id="street-energy"></div><div id="street-fees"></div></div>
+        <div class="barline"><span>Other charger</span><strong id="other-total">—</strong></div>
+        <div class="track" aria-hidden="true"><div id="other-energy"></div><div id="other-fees"></div></div>
+        <p class="key"><span>Energy</span><span>Fees and parking</span></p>
+        <div class="callout"><h3>Parking break-even</h3><p id="tipping">—</p></div>
+        <dl>
+          <div><dt>Street energy cost</dt><dd id="charge">—</dd></div>
+          <div><dt>Session fee</dt><dd id="fee">—</dd></div>
+          <div><dt>Minimum top-up</dt><dd id="topup">—</dd></div>
+          <div><dt>Parking and other fees</dt><dd id="extras">—</dd></div>
+          <div><dt>Other charger energy</dt><dd id="second">—</dd></div>
+          <div><dt>Other charger fees</dt><dd id="secondFees">—</dd></div>
+        </dl>
+        <button id="csv" disabled>Save comparison CSV</button>
+        <button id="copy" disabled>Copy comparison link</button>
+        <p class="private">The link includes all nine numbers. You choose where to share it.</p>
+        <p id="feedback" role="status"></p>
+        <label id="fallback" hidden>Link for manual copy<input type="text" readonly id="url"></label>
+        <a class="mobile" href="#visit">Back to inputs ↑</a>
+      </section>
+    </div>
+
+    <div class="guide" id="how">
+      <section>
+        <h2>What does 7 free kWh save?</h2>
+        <p>In the example, 14 kWh at 58¢ would cost $8.12. Half the energy is free, leaving $4.06. The session fee adds $1.20. With $3 parking, the visit costs <strong>$8.26</strong>.</p>
+        <p>The other charger bills all 14 kWh at 54¢, or <strong>$7.56</strong>. Street parking of $2.30 makes the totals equal. Below that, the street charger wins.</p>
+        <p>Check how much free energy is left when you arrive. If you used 5 of a daily 7 kWh allowance earlier today, enter 2 here. If you used it all, enter zero.</p>
+      </section>
+      <section>
+        <h2>Before you park</h2>
+        <p>Use the current app quote for each site and check the parking signs. <a href="https://support.joltcharge.com/hc/en-au/articles/16605135373847-Charging-Costs-Fees-Daily-Free-7-kWh">JOLT Australia</a>, for example, describes a daily energy allowance, service fee, minimum price and idle fees. The prices in this example are fictional.</p>
+        <p>Australia’s <a href="https://www.dcceew.gov.au/energy/transport/driving-the-nation-fund/accelerating-electric-vehicle-charging-program/program-details">kerbside charging program</a> includes chargers for people without off-street parking. Check local access and time limits separately.</p>
+        <p>For ongoing membership costs, use the <a href="../">charging pass calculator</a>. The <a href="https://github.com/sabre-coder/ev-pass-check#kerbside-charging">project notes</a> explain the CSV and repeated visits.</p>
+      </section>
+    </div>
+    <details>
+      <summary>Calculation and limits</summary>
+      <p>For each option, multiply chargeable kWh by cents per kWh, then round half up to the nearest cent. For the street charger, add the session fee, then apply the minimum only if that subtotal is positive. Add parking and other fees last. The other stop uses a flat rate plus the total of its fees. Enter zero for the minimum if it does not apply. Check that your provider uses the same rules.</p>
+      <p>Both stops deliver the same billed energy. Enter total session costs for parking and idle time. The estimate excludes detours, time value, membership charges, charging losses and charging curves. Check that both visits are possible in the time available. No live tariff or bay availability data is used.</p>
+      <p>Use 0.001 to 2,000 kWh for the visit and 0 to 2,000 kWh for the allowance. Energy and rates accept up to three decimals. Rates range from 0 to 1,000 cents per kWh. Fees accept up to $1,000 each with two decimals.</p>
+    </details>
+  </main>
+  <footer class="wrap"><span>Independent open-source tool · Built with AI assistance</span><a href="https://github.com/sabre-coder/ev-pass-check/tree/main/docs/kerbside">Source on GitHub ↗</a></footer>
+</body>
+</html>

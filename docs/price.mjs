@@ -3,7 +3,7 @@
 // Energy is thousandths of a kWh. Rates are thousandths of a cent per kWh.
 export const caps=Object.freeze({stops:180,kWh:2000,cents:1000,extras:1000,fee:1000});
 
-function decimal(raw, places, cap, name, min=0) {
+export function decimal(raw, places, cap, name, min=0) {
   const s=typeof raw==='string'?raw.trim():'';
   const parts=/^(?:([0-9]{1,7})(?:[.]([0-9]*))?|[.]([0-9]+))$/.exec(s);
   const frac=parts?.[2]||parts?.[3]||'';
@@ -15,7 +15,7 @@ function decimal(raw, places, cap, name, min=0) {
   return n;
 }
 
-function perStop(energy,rate) {
+export function perStop(energy,rate) {
   // The largest possible product is 2e12. Rounding half up is safe here.
   return Math.floor((energy*rate+500000)/1000000);
 }
