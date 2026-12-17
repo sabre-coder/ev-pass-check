@@ -5,7 +5,8 @@ the prices at each stop, include the membership fee once and export your
 working to CSV. All calculations run locally in the browser. No account,
 location data or charger connection required.
 
-[Calculation code](docs/price.mjs) · [Example CSV](example.csv) · [Worked example](#a-busy-month-and-a-quiet-month)
+**[Open the free EV pass calculator](https://sabre-coder.github.io/ev-pass-check/)**
+· [Calculation code](docs/price.mjs) · [Example CSV](example.csv) · [Worked example](#a-busy-month-and-a-quiet-month)
 
 ![Fictional three-stop comparison with charging costs, pass fee and a six dollar and sixty-two cent saving](preview.png)
 
